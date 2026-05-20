@@ -1,0 +1,6 @@
+reference_genome: "reference.fa"
+input_dir: "dataset/"
+output_dir: "./"
+bwa_path: "bwa"
+samtools_path: "samtools"
+gatk_path: "gatk"

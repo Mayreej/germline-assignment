@@ -1,0 +1,7 @@
+Building DAG of jobs...
+MissingInputException in rule align_reads in file /home/mj13/germline_assignment/Snakefile, line 22:
+Missing input files for rule align_reads:
+    output: aligned/A01_S1_L001.bam
+    wildcards: sample=A01_S1_L001
+    affected files:
+        reference.fa

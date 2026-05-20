@@ -1,0 +1,2 @@
+SyntaxError in file /home/mj13/germline_assignment/Snakefile, line 22:
+No rule keywords allowed after run/shell/script/notebook/wrapper/template_engine/cwl in rule all. (Snakefile, line 22)
