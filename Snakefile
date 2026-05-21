@@ -26,8 +26,10 @@ rule align_reads:
         reference = config["reference_genome"]
     output:
         bam = "aligned/{sample}.bam"
+    log:
+        "logs/align_reads/{sample}.log"
     shell:
-        "bwa mem {input.reference} {input.fastq1} {input.fastq2} | samtools view -Sb - > {output.bam}"
+        "bwa mem {input.reference} {input.fastq1} {input.fastq2} | samtools view -Sb - > {output.bam} 2> {log}"
 
 rule mark_duplicates:
     input:
@@ -35,8 +37,10 @@ rule mark_duplicates:
     output:
         bam = "deduplicated/{sample}.bam",
         metrics = "deduplicated/{sample}_metrics.txt"
+    log:
+        "logs/mark_duplicates/{sample}.log"
     shell:
-        "gatk MarkDuplicates -I {input.bam} -O {output.bam} -M {output.metrics} --REMOVE_DUPLICATES true"
+        "gatk MarkDuplicates -I {input.bam} -O {output.bam} -M {output.metrics} --REMOVE_DUPLICATES true 2> {log}"
 
 rule variant_calling:
     input:
@@ -44,5 +48,7 @@ rule variant_calling:
         reference = config["reference_genome"]
     output:
         vcf = "variants/{sample}.vcf"
+    log:
+        "logs/variant_calling/{sample}.log"
     shell:
-        "gatk HaplotypeCaller -R {input.reference} -I {input.bam} -O {output.vcf}"
+        "gatk HaplotypeCaller -R {input.reference} -I {input.bam} -O {output.vcf} 2> {log}"
